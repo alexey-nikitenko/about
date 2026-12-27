@@ -98,8 +98,24 @@
 
         <!-- Hero Section -->
         <div class="rounded-xl border border-neutral-800 bg-gray-900 shadow-sm p-8 mb-6">
-            <div class="flex flex-col md:flex-row gap-8 items-center">
-                <div class="w-full md:w-1/2">
+            <div class="max-w-3xl">
+                <span
+                    class="inline-flex items-center rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold text-white mb-4">New
+                    v2 Design &bull; 75% Keyboard</span>
+                <h2 class="text-3xl font-bold text-white mb-4">RoboArm - Remote Control for Keyboard</h2>
+                <p class="text-gray-300 text-lg mb-6">Two symmetrical 3D-printed arms span a 75% mechanical
+                    keyboard, pressing keys with vertical rack-and-pinion actuators. Build your own DIY robotics
+                    project with our comprehensive kit.</p>
+                <a href="#purchase"
+                    class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-white font-semibold hover:bg-blue-700 transition-colors">
+                    <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                    Get Digital Kit &mdash; 29 EUR
+                </a>
+            </div>
+
+            <!-- CAD design + real hardware, side by side -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                <div>
                     <div class="aspect-video rounded-lg border border-neutral-700 shadow-lg overflow-hidden bg-gray-800">
                         <video id="hero-showcase" src="videos/roboarm_dual_75kb_showcase.mp4"
                             poster="videos/roboarm_dual_75kb_showcase.poster.jpg" autoplay loop muted playsinline
@@ -107,7 +123,8 @@
                             aria-label="CAD animation of two symmetrical 3D-printed RoboArms pressing keys on a 75% mechanical keyboard"
                             class="h-full w-full object-cover"></video>
                     </div>
-                    <div class="flex flex-wrap gap-2 mt-3" role="group" aria-label="Showcase views">
+                    <p class="text-sm text-gray-400 mt-4">CAD &mdash; v2 dual-arm design</p>
+                    <div class="flex flex-wrap gap-2 mt-4" role="group" aria-label="Showcase views">
                         <button type="button" data-seek="0.5"
                             class="inline-flex items-center rounded-lg border border-neutral-700 bg-gray-800 px-3 py-2 text-sm text-gray-200 hover:text-white hover:border-neutral-700 transition-colors">Overview</button>
                         <button type="button" data-seek="2.0"
@@ -116,19 +133,14 @@
                             class="inline-flex items-center rounded-lg border border-neutral-700 bg-gray-800 px-3 py-2 text-sm text-gray-200 hover:text-white hover:border-neutral-700 transition-colors">Rack &amp; Pinion</button>
                     </div>
                 </div>
-                <div class="flex-1">
-                    <span
-                        class="inline-flex items-center rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold text-white mb-4">New
-                        v2 Design &bull; 75% Keyboard</span>
-                    <h2 class="text-3xl font-bold text-white mb-4">RoboArm - Remote Control for Keyboard</h2>
-                    <p class="text-gray-300 text-lg mb-6">Two symmetrical 3D-printed arms span a 75% mechanical
-                        keyboard, pressing keys with vertical rack-and-pinion actuators. Build your own DIY robotics
-                        project with our comprehensive kit.</p>
-                    <a href="#purchase"
-                        class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-white font-semibold hover:bg-blue-700 transition-colors">
-                        <i data-lucide="shopping-cart" class="w-5 h-5"></i>
-                        Get Digital Kit &mdash; 29 EUR
-                    </a>
+                <div>
+                    <div class="aspect-video rounded-lg border border-neutral-700 shadow-lg overflow-hidden bg-gray-800">
+                        <video src="videos/dual_arms.mp4" poster="videos/dual_arms.poster.jpg" autoplay loop muted
+                            playsinline preload="metadata"
+                            aria-label="Real 3D-printed dual RoboArms typing on a mechanical keyboard"
+                            class="h-full w-full object-cover"></video>
+                    </div>
+                    <p class="text-sm text-gray-400 mt-4">Real hardware &mdash; dual arms typing</p>
                 </div>
             </div>
         </div>
