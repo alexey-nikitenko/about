@@ -25,9 +25,9 @@
 
     <title>RoboArm - 3D Printed Robotic Arm DIY Kit | AspeedSoftware</title>
     <meta name="description"
-        content="Build your own 3D printed robotic arm with keyboard control. Complete DIY kit includes Python app, Raspberry Pi Pico firmware, STL files, and documentation. Only 29 EUR.">
+        content="v2 dual-arm 3D printed robotic arm for a 75% mechanical keyboard, with vertical rack-and-pinion key pressers. Complete DIY kit includes Python app, Raspberry Pi Pico firmware, STL files, and documentation. Only 29 EUR.">
     <meta name="keywords"
-        content="robotic arm, DIY robotics, Raspberry Pi Pico, 3D printing, Python, MG90S servo, keyboard control, robotics kit">
+        content="robotic arm, dual arm, 75% keyboard, rack and pinion, DIY robotics, Raspberry Pi Pico, 3D printing, Python, MG90S servo, keyboard control, robotics kit">
     <meta name="author" content="Aleksey Nikitenko">
 
     <!-- Open Graph / Facebook -->
@@ -35,16 +35,16 @@
     <meta property="og:url" content="https://aspeedsoftware.top/roboarm.html">
     <meta property="og:title" content="RoboArm - 3D Printed Robotic Arm DIY Kit">
     <meta property="og:description"
-        content="Build your own 3D printed robotic arm with keyboard control. Complete DIY kit for only 29 EUR.">
-    <meta property="og:image" content="https://aspeedsoftware.top/images/youtube_s1_s6.jpg">
+        content="v2 dual-arm 3D printed robotic arm for a 75% mechanical keyboard, with vertical rack-and-pinion key pressers. Complete DIY kit for only 29 EUR.">
+    <meta property="og:image" content="https://aspeedsoftware.top/videos/roboarm_dual_75kb_showcase.poster.jpg">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://aspeedsoftware.top/roboarm.html">
     <meta property="twitter:title" content="RoboArm - 3D Printed Robotic Arm DIY Kit">
     <meta property="twitter:description"
-        content="Build your own 3D printed robotic arm with keyboard control. Complete DIY kit for only 29 EUR.">
-    <meta property="twitter:image" content="https://aspeedsoftware.top/images/youtube_s1_s6.jpg">
+        content="v2 dual-arm 3D printed robotic arm for a 75% mechanical keyboard, with vertical rack-and-pinion key pressers. Complete DIY kit for only 29 EUR.">
+    <meta property="twitter:image" content="https://aspeedsoftware.top/videos/roboarm_dual_75kb_showcase.poster.jpg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -99,11 +99,36 @@
         <!-- Hero Section -->
         <div class="rounded-xl border border-neutral-800 bg-gray-900 shadow-sm p-8 mb-6">
             <div class="flex flex-col md:flex-row gap-8 items-center">
-                <img src="./images/youtube_s1_s6.jpg" alt="RoboArm Kit" class="w-full md:w-1/2 rounded-lg" loading="lazy" decoding="async" width="1920" height="1080">
+                <div class="w-full md:w-1/2">
+                    <div class="aspect-video rounded-lg border border-neutral-700 shadow-lg overflow-hidden bg-gray-800">
+                        <video id="hero-showcase" src="videos/roboarm_dual_75kb_showcase.mp4"
+                            poster="videos/roboarm_dual_75kb_showcase.poster.jpg" autoplay loop muted playsinline
+                            preload="metadata"
+                            aria-label="CAD animation of two symmetrical 3D-printed RoboArms pressing keys on a 75% mechanical keyboard"
+                            class="h-full w-full object-cover"></video>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-3" role="group" aria-label="Showcase views">
+                        <button type="button" data-seek="0.5"
+                            class="inline-flex items-center rounded-lg border border-neutral-700 bg-gray-800 px-3 py-2 text-sm text-gray-200 hover:text-white hover:border-neutral-700 transition-colors">Overview</button>
+                        <button type="button" data-seek="2.0"
+                            class="inline-flex items-center rounded-lg border border-neutral-700 bg-gray-800 px-3 py-2 text-sm text-gray-200 hover:text-white hover:border-neutral-700 transition-colors">75% Key Reach</button>
+                        <button type="button" data-seek="4.2"
+                            class="inline-flex items-center rounded-lg border border-neutral-700 bg-gray-800 px-3 py-2 text-sm text-gray-200 hover:text-white hover:border-neutral-700 transition-colors">Rack &amp; Pinion</button>
+                    </div>
+                </div>
                 <div class="flex-1">
+                    <span
+                        class="inline-flex items-center rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold text-white mb-4">New
+                        v2 Design &bull; 75% Keyboard</span>
                     <h2 class="text-3xl font-bold text-white mb-4">RoboArm - Remote Control for Keyboard</h2>
-                    <p class="text-gray-300 text-lg mb-6">A 3D printed robotic arm controlled via keyboard. Build your
-                        own DIY robotics project with our comprehensive kit.</p>
+                    <p class="text-gray-300 text-lg mb-6">Two symmetrical 3D-printed arms span a 75% mechanical
+                        keyboard, pressing keys with vertical rack-and-pinion actuators. Build your own DIY robotics
+                        project with our comprehensive kit.</p>
+                    <a href="#purchase"
+                        class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-white font-semibold hover:bg-blue-700 transition-colors">
+                        <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        Get Digital Kit &mdash; 29 EUR
+                    </a>
                 </div>
             </div>
         </div>
@@ -112,7 +137,7 @@
         <div class="mb-8">
             <h2 class="text-2xl font-bold text-white mb-4 px-2">Get Your RoboArm Digital Kit</h2>
             <div class="max-w-2xl mx-auto">
-                <div
+                <div id="purchase"
                     class="rounded-xl border border-blue-600 bg-gray-900 shadow-lg hover:border-blue-500 transition-colors p-8">
                     <div class="flex flex-col md:flex-row gap-6">
                         <div class="flex-1">
@@ -182,7 +207,7 @@
             <h2 class="text-2xl font-bold text-white mb-4 px-2">Features</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="rounded-xl border border-neutral-800 bg-gray-900 p-6">
-                    <video poster="videos/voice_command.poster.jpg" src="videos/voice_command.mp4" autoplay loop muted class="w-full rounded-lg mb-4"></video>
+                    <video poster="videos/dual_arms.poster.jpg" src="videos/dual_arms.mp4" autoplay loop muted playsinline class="w-full rounded-lg mb-4"></video>
                     <h3 class="text-lg font-semibold text-white mb-2">Cross-Platform Software</h3>
                     <p class="text-sm text-gray-400 mb-2">Python application tested on:</p>
                     <ul class="text-sm text-gray-400 space-y-1">
@@ -193,17 +218,18 @@
                 </div>
 
                 <div class="rounded-xl border border-neutral-800 bg-gray-900 p-6">
-                    <video poster="videos/dual_arms.poster.jpg" src="videos/dual_arms.mp4" autoplay loop muted class="w-full rounded-lg mb-4"></video>
+                    <video poster="videos/voice_command.poster.jpg" src="videos/voice_command.mp4" autoplay loop muted playsinline class="w-full rounded-lg mb-4"></video>
                     <h3 class="text-lg font-semibold text-white mb-2">Voice Control</h3>
                     <p class="text-sm text-gray-400">Control your RoboArm using voice commands for hands-free operation.
                     </p>
                 </div>
 
                 <div class="rounded-xl border border-neutral-800 bg-gray-900 p-6">
-                    <video poster="videos/3d_models.poster.jpg" src="videos/3d_models.mp4" autoplay loop muted playsinline class="w-full rounded-lg mb-4"></video>
+                    <video poster="videos/roboarm_dual_75kb_closeup.poster.jpg" src="videos/roboarm_dual_75kb_closeup.mp4" autoplay loop muted playsinline class="w-full rounded-lg mb-4"></video>
                     <h3 class="text-lg font-semibold text-white mb-2">3D Printable Design</h3>
-                    <p class="text-sm text-gray-400">Complete STL files optimized for FDM 3D printing with minimal
-                        supports.</p>
+                    <p class="text-sm text-gray-400">v2 dual-arm design reaches across a 75% keyboard with vertical
+                        rack-and-pinion key actuators and honeycomb-lightened side mounts. Complete STL files optimized
+                        for FDM 3D printing with minimal supports.</p>
                 </div>
             </div>
         </div>
@@ -315,7 +341,17 @@
         if (window.lucide) {
             lucide.createIcons({ attrs: { "stroke-width": 1.5 } });
         }
-        
+
+        // Hero showcase view pills: seek the loop to a camera beat and keep it playing
+        var heroVideo = document.getElementById('hero-showcase');
+        if (heroVideo) {
+            document.querySelectorAll('[data-seek]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    heroVideo.currentTime = parseFloat(btn.getAttribute('data-seek'));
+                    heroVideo.play();
+                });
+            });
+        }
     </script>
 </body>
 
