@@ -1,0 +1,153 @@
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6VSS258BP6"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-6VSS258BP6');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
+    <meta name="theme-color" content="#1f2937">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="images/logo1.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/logo1.png">
+    <link rel="apple-touch-icon" href="images/logo1.png">
+    <link rel="shortcut icon" href="images/logo1.png">
+
+    <title>RoboArm Guides - Setup, Wiring and App | AspeedSoftware</title>
+    <meta name="description"
+        content="RoboArm documentation: set up the Raspberry Pi Pico, wire the servos, teach keys, make scripts and voice commands, and fix problems.">
+    <link rel="canonical" href="https://aspeedsoftware.top/roboarm-docs.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Open+Sans:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/tailwind.css">
+    <style>
+        .docs { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+        @media (min-width: 900px) { .docs { grid-template-columns: 15rem minmax(0, 1fr); align-items: start; }
+            .docs-nav { position: sticky; top: 5rem; max-height: calc(100vh - 6rem); overflow-y: auto; } }
+        .docs-nav a { display: block; padding: .625rem .75rem; border-radius: .5rem; font-size: .9375rem; color: #d1d5db; }
+        .docs-nav a:hover { background: #1f2937; color: #fff; }
+        .docs-nav a[aria-current="page"] { background: rgba(37, 99, 235, .2); color: #fff; font-weight: 600; }
+        #toc a { padding: .375rem .75rem .375rem 1.5rem; font-size: .8125rem; color: #9ca3af; }
+        @media (max-width: 899px) { #toc { display: none; } }
+        .doc { color: #d1d5db; line-height: 1.7; overflow-wrap: break-word; min-width: 0; }
+        .doc h1 { font-size: 1.875rem; line-height: 1.25; font-weight: 700; color: #fff; margin: 0 0 1rem; }
+        .doc h2 { font-size: 1.375rem; font-weight: 700; color: #fff; margin: 2.5rem 0 .75rem; padding-top: 1.5rem; border-top: 1px solid #262626; }
+        .doc h3 { font-size: 1.0625rem; font-weight: 600; color: #fff; margin: 1.75rem 0 .5rem; }
+        .doc h1, .doc h2, .doc h3 { scroll-margin-top: 5rem; }
+        .doc p, .doc ul, .doc ol, .doc pre, .doc blockquote, .doc .tbl { margin: 0 0 1rem; }
+        .doc ul { list-style: disc; padding-left: 1.5rem; }
+        .doc ol { list-style: decimal; padding-left: 1.5rem; }
+        .doc li { margin-bottom: .375rem; }
+        .doc strong { color: #fff; font-weight: 600; }
+        .doc a { color: #60a5fa; text-decoration: underline; text-underline-offset: 2px; min-height: 0; }
+        .doc a:hover { color: #93c5fd; }
+        .doc code { background: #1f2937; border-radius: .25rem; padding: .125rem .375rem; font-size: .875em; color: #bfdbfe; }
+        .doc pre { background: #1f2937; border: 1px solid #374151; border-radius: .5rem; padding: 1rem; overflow-x: auto; line-height: 1.5; }
+        .doc pre code { background: none; padding: 0; color: #e5e7eb; }
+        .doc blockquote { border-left: 4px solid #eab308; background: rgba(234, 179, 8, .08); border-radius: 0 .5rem .5rem 0; padding: .75rem 1rem; }
+        .doc blockquote p { margin: 0; }
+        .doc .tbl { overflow-x: auto; }
+        .doc table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+        .doc th { text-align: left; color: #fff; font-weight: 600; }
+        .doc th, .doc td { padding: .625rem .875rem .625rem 0; border-bottom: 1px solid #262626; vertical-align: top; }
+        .doc img { width: 100%; height: auto; border-radius: .75rem; border: 1px solid #262626; }
+        .pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #262626; }
+        .pager a { color: #60a5fa; font-weight: 600; }
+        @media (max-width: 640px) { .docs article { padding: 1.25rem; } }
+        a:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+    </style>
+    <script src="js/vendor/lucide.min.js"></script>
+    <script src="js/load-components.js" defer></script>
+    <script src="js/vendor/marked.min.js"></script>
+</head>
+
+<body class="min-h-screen bg-gray-900 text-gray-100 antialiased selection:bg-gray-700/60 selection:text-white">
+    <div id="header-placeholder"></div>
+
+    <main class="w-full max-w-6xl mx-auto px-4 py-8">
+        <p class="mb-6"><a href="roboarm.html" class="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors">&larr; Back to RoboArm</a></p>
+        <div class="docs">
+            <nav class="docs-nav" aria-label="RoboArm guides">
+                <a data-page="start" href="data/README.md">Getting Started</a>
+                <a data-page="pico" href="data/PICO_SETUP.md">Pico Setup</a>
+                <a data-page="wiring" href="data/HARDWARE_EXPLANATION.md">Wiring and Hardware</a>
+                <a data-page="app" href="data/APP_GUIDE.md">Using the App</a>
+                <a data-page="help" href="data/TROUBLESHOOTING.md">Troubleshooting</a>
+            </nav>
+            <article class="rounded-xl border border-neutral-800 bg-gray-900 p-8">
+                <div id="doc" class="doc"><p>Loading the guide&hellip;</p><noscript><p>Turn on JavaScript to read the guides here, or open them as plain text from the menu.</p></noscript></div>
+                <div id="pager" class="pager"></div>
+            </article>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        // The guides live in data/*.md. This page shows them; edit the .md files to change the text.
+        (function () {
+            var links = Array.prototype.slice.call(document.querySelectorAll('[data-page]'));
+            var pages = links.map(function (a) { return { id: a.getAttribute('data-page'), file: a.getAttribute('href'), title: a.textContent, link: a }; });
+            var url = function (id, hash) { return 'roboarm-docs.html?page=' + id + (hash || ''); };
+            var wanted = new URLSearchParams(location.search).get('page');
+            var index = Math.max(0, pages.findIndex(function (p) { return p.id === wanted; }));
+            var page = pages[index], doc = document.getElementById('doc');
+            pages.forEach(function (p) { p.link.href = url(p.id); });
+            page.link.setAttribute('aria-current', 'page');
+            document.title = page.title + ' - RoboArm Guides | AspeedSoftware';
+
+            fetch(page.file).then(function (r) {
+                if (!r.ok) throw new Error(r.status);
+                return r.text();
+            }).then(function (text) {
+                doc.innerHTML = marked.parse(text);
+                var toc = document.createElement('div');
+                toc.id = 'toc';
+                doc.querySelectorAll('h2, h3').forEach(function (h) {
+                    h.id = h.textContent.toLowerCase().replace(/[^\w\- ]/g, '').trim().replace(/ /g, '-');
+                    if (h.tagName === 'H3') return;
+                    var a = document.createElement('a');
+                    a.href = '#' + h.id;
+                    a.textContent = h.textContent;
+                    toc.appendChild(a);
+                });
+                page.link.after(toc);
+                doc.querySelectorAll('table').forEach(function (t) {
+                    var d = document.createElement('div');
+                    d.className = 'tbl'; d.tabIndex = 0;
+                    t.replaceWith(d); d.appendChild(t);
+                });
+                doc.querySelectorAll('img').forEach(function (img) { img.src = img.getAttribute('src').replace('../', ''); });
+                doc.querySelectorAll('a').forEach(function (a) {
+                    var m = a.getAttribute('href').match(/^([A-Z_]+\.md)(#.*)?$/);
+                    var p = m && pages.find(function (x) { return x.file === 'data/' + m[1]; });
+                    if (p) a.href = url(p.id, m[2]);
+                });
+                var pager = document.getElementById('pager');
+                [[index - 1, '\u2190 '], [index + 1, '']].forEach(function (x) {
+                    var p = pages[x[0]], a = document.createElement(p ? 'a' : 'span');
+                    if (p) { a.href = url(p.id); a.textContent = x[1] + p.title + (x[1] ? '' : ' \u2192'); }
+                    pager.appendChild(a);
+                });
+                var target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+                if (target) target.scrollIntoView();
+            }).catch(function () {
+                doc.innerHTML = '<p>The guide could not be loaded. <a href="' + page.file + '">Open it as plain text</a>.</p>';
+            });
+        })();
+    </script>
+</body>
+
+</html>

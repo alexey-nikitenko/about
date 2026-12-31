@@ -176,18 +176,19 @@
                             <h3 class="text-2xl font-semibold text-white mb-2">Digital Kit</h3>
                             <p class="text-4xl font-bold text-blue-400 mb-4">29 EUR</p>
                             <p class="text-gray-300 mb-6">Perfect for makers with 3D printers and Raspberry Pi Pico
-                                experience. Build your own robotic arm from scratch!</p>
+                                experience. Build your own robotic arm from scratch! After you buy, we share a Google link with
+                                you to download your files.</p>
 
                             <div class="mb-6">
                                 <p class="text-base font-semibold text-gray-200 mb-3">What's Included:</p>
                                 <ul class="text-sm text-gray-400 space-y-2">
                                     <li class="flex items-start gap-2">
                                         <i data-lucide="check" class="w-4 h-4 text-green-400 mt-0.5 flex-shrink-0"></i>
-                                        <span>Python application with GUI</span>
+                                        <span>App for Windows, macOS and Ubuntu</span>
                                     </li>
                                     <li class="flex items-start gap-2">
                                         <i data-lucide="check" class="w-4 h-4 text-green-400 mt-0.5 flex-shrink-0"></i>
-                                        <span>Raspberry Pi Pico (firmware)</span>
+                                        <span>Raspberry Pi Pico firmware (CircuitPython)</span>
                                     </li>
                                     <li class="flex items-start gap-2">
                                         <i data-lucide="check" class="w-4 h-4 text-green-400 mt-0.5 flex-shrink-0"></i>
@@ -214,7 +215,7 @@
                                     <li>• 4x 695ZZ bearings (5x13x4 mm)</li>
                                     <li>• Screws (see the <a href="#parts" class="text-blue-400 hover:text-blue-300">parts list</a>)</li>
                                     <li>• 2x Rotary Encoder</li>
-                                    <li>• 5 V, 5 A power supply</li>
+                                    <li>• 5 V, 3 A power supply</li>
                                 </ul>
                             </div>
 
@@ -242,7 +243,7 @@
                 <div class="rounded-xl border border-neutral-800 bg-gray-900 p-6">
                     <video poster="videos/dual_arms.poster.jpg" src="videos/dual_arms.mp4" autoplay loop muted playsinline class="w-full rounded-lg mb-4"></video>
                     <h3 class="text-lg font-semibold text-white mb-2">Cross-Platform Software</h3>
-                    <p class="text-sm text-gray-400 mb-2">Python application tested on:</p>
+                    <p class="text-sm text-gray-400 mb-2">Teach keys, type text and run scripts. In Digital mode the Pico can also act as a USB keyboard and mouse, without the arms. Tested on:</p>
                     <ul class="text-sm text-gray-400 space-y-1">
                         <li>• Windows 11</li>
                         <li>• Ubuntu 24.04.2 LTS</li>
@@ -253,8 +254,7 @@
                 <div class="rounded-xl border border-neutral-800 bg-gray-900 p-6">
                     <video poster="videos/voice_command.poster.jpg" src="videos/voice_command.mp4" autoplay loop muted playsinline class="w-full rounded-lg mb-4"></video>
                     <h3 class="text-lg font-semibold text-white mb-2">Voice Control</h3>
-                    <p class="text-sm text-gray-400">Control your RoboArm using voice commands for hands-free operation.
-                    </p>
+                    <p class="text-sm text-gray-400">Say a phrase to run a script, hands-free. It works in English, without the internet.</p>
                 </div>
 
                 <div class="rounded-xl border border-neutral-800 bg-gray-900 p-6">
@@ -281,8 +281,8 @@
                 <div>
                     <p class="text-sm font-semibold text-gray-200 mb-2">What you get:</p>
                     <ul class="text-sm text-gray-400 space-y-2">
-                        <li>• Python application with GUI</li>
-                        <li>• Firmware file for Raspberry Pi Pico</li>
+                        <li>• App for Windows, macOS and Ubuntu</li>
+                        <li>• CircuitPython firmware for Raspberry Pi Pico</li>
                         <li>• STL files for 3D printing</li>
                         <li>• Detailed assembly documentation</li>
                         <li>• Online support</li>
@@ -296,7 +296,7 @@
         <!-- Build Instructions Section -->
         <div id="build" class="rounded-xl border border-neutral-800 bg-gray-900 p-8 mb-8">
             <h2 class="text-2xl font-bold text-white mb-4">How to Build It</h2>
-            <p class="text-gray-300 mb-6">Fifteen steps from printed parts to typing. Choose a step to jump to it in the
+            <p class="text-gray-300 mb-6">Fifteen steps from printed parts to typing. <a href="roboarm-docs.html?page=pico" class="text-blue-400 hover:text-blue-300">Set up the Pico</a> first, because it centers the servos. Choose a step to jump to it in the
                 animation. The printable files come with the Digital Kit.</p>
 
             <!-- After uploading to YouTube, add a link to the full-quality video here. -->
@@ -307,7 +307,7 @@
             </div>
             <ol class="grid grid-cols-1 md:grid-cols-2 gap-3" aria-label="Assembly steps">
                 <li><button type="button" class="step" data-step="3"><span class="step-n">1</span><span><span class="block text-sm font-semibold text-white">Set in the bearings</span><span class="block text-sm text-gray-400">Four 695ZZ bearings slide in from below: one in each shoulder mount, one in each elbow.</span></span></button></li>
-                <li><button type="button" class="step" data-step="6.8"><span class="step-n">2</span><span><span class="block text-sm font-semibold text-white">Fit the shoulder and elbow servos</span><span class="block text-sm text-gray-400">Center each servo at 90° first. Feed the plug through the window, then slide the motor in and add its two screws.</span></span></button></li>
+                <li><button type="button" class="step" data-step="6.8"><span class="step-n">2</span><span><span class="block text-sm font-semibold text-white">Fit the shoulder and elbow servos</span><span class="block text-sm text-gray-400">Center the servos first, as in Getting Started: the Pico turns them to 100 when it starts. Feed the plug through the window, then slide the motor in and add its two screws.</span></span></button></li>
                 <li><button type="button" class="step" data-step="11.2"><span class="step-n">3</span><span><span class="block text-sm font-semibold text-white">Slide the forearms onto the elbows</span><span class="block text-sm text-gray-400">The shaft goes in through the slot in the upper fork.</span></span></button></li>
                 <li><button type="button" class="step" data-step="14.6"><span class="step-n">4</span><span><span class="block text-sm font-semibold text-white">Join the upper arms to the shoulders</span><span class="block text-sm text-gray-400">The same move, at the shoulder mount.</span></span></button></li>
                 <li><button type="button" class="step" data-step="17.8"><span class="step-n">5</span><span><span class="block text-sm font-semibold text-white">Drive in the axle screws</span><span class="block text-sm text-gray-400">Four M5x8 countersunk screws, from below. Stop when the head is flush and the arm still swings freely.</span></span></button></li>
@@ -320,7 +320,7 @@
                 <li><button type="button" class="step" data-step="45.4"><span class="step-n">12</span><span><span class="block text-sm font-semibold text-white">Connect the six servos</span><span class="block text-sm text-gray-400">Follow the channel table below. Zip-tie the leads at the lugs and leave about 90 mm loose over each elbow and 74 mm over each shoulder.</span></span></button></li>
                 <li><button type="button" class="step" data-step="51.8"><span class="step-n">13</span><span><span class="block text-sm font-semibold text-white">Close the cable covers</span><span class="block text-sm text-gray-400">First swing every joint by hand with the power off: no lead may pull tight. Then two M3x8 screws per cover.</span></span></button></li>
                 <li><button type="button" class="step" data-step="55.6"><span class="step-n">14</span><span><span class="block text-sm font-semibold text-white">Connect the Pico, then the 5 V supply</span><span class="block text-sm text-gray-400">Wire the Pico to the PCA9685. Connect the 5 V supply last, with everything unplugged while you do it.</span></span></button></li>
-                <li><button type="button" class="step" data-step="60.6"><span class="step-n">15</span><span><span class="block text-sm font-semibold text-white">Set the keyboard under the arms</span><span class="block text-sm text-gray-400">A raised finger should clear the keys. Then upload the firmware and teach the keys in the app.</span></span></button></li>
+                <li><button type="button" class="step" data-step="60.6"><span class="step-n">15</span><span><span class="block text-sm font-semibold text-white">Set the keyboard under the arms</span><span class="block text-sm text-gray-400">A raised finger should clear the keys. Then connect the app and teach the keys.</span></span></button></li>
             </ol>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
@@ -332,7 +332,7 @@
                         <tr><th scope="row">1</th><td>Raspberry Pi Pico with pin headers</td></tr>
                         <tr><th scope="row">1</th><td>PCA9685 16-channel servo driver</td></tr>
                         <tr><th scope="row">2</th><td>Rotary encoders with push button</td></tr>
-                        <tr><th scope="row">1</th><td>5 V, 5 A supply, plus a 1000 µF capacitor (10 V or more)</td></tr>
+                        <tr><th scope="row">1</th><td>5 V supply, 3 A (2 A minimum), plus a 1000 µF capacitor (10 V or more)</td></tr>
                         <tr><th scope="row">4</th><td>M5x8 countersunk screws (joint axles)</td></tr>
                         <tr><th scope="row">8</th><td>M3x8 button-head screws (cable covers)</td></tr>
                         <tr><th scope="row">2</th><td>M3x12 screws (tray)</td></tr>
@@ -369,9 +369,9 @@
                     <table class="spec">
                         <thead><tr><th scope="col">Servo</th><th scope="col">Left arm</th><th scope="col">Right arm</th></tr></thead>
                         <tbody>
-                        <tr><th scope="row">Shoulder</th><td>Channel 0</td><td>Channel 3</td></tr>
-                        <tr><th scope="row">Elbow</th><td>Channel 1</td><td>Channel 4</td></tr>
-                        <tr><th scope="row">Finger</th><td>Channel 2</td><td>Channel 5</td></tr>
+                        <tr><th scope="row">Shoulder</th><td>Channel 3</td><td>Channel 0</td></tr>
+                        <tr><th scope="row">Elbow</th><td>Channel 4</td><td>Channel 1</td></tr>
+                        <tr><th scope="row">Finger</th><td>Channel 5</td><td>Channel 2</td></tr>
                     </tbody></table>
                     <p class="text-sm text-gray-400 mt-4">Left and right as you sit at the keyboard: the left arm types
                         Q, W, E, R. Brown goes to GND, red to V+, orange to PWM.</p>
@@ -381,10 +381,10 @@
                     <table class="spec">
                         <thead><tr><th scope="col">Connect</th><th scope="col">Pico pin</th></tr></thead>
                         <tbody>
-                        <tr><th scope="row">PCA9685 SDA, SCL</th><td>GP4, GP5</td></tr>
+                        <tr><th scope="row">PCA9685 SDA, SCL</th><td>GP0, GP1</td></tr>
                         <tr><th scope="row">PCA9685 VCC, GND</th><td>3V3(OUT), GND</td></tr>
-                        <tr><th scope="row">Left encoder CLK, DT, SW</th><td>GP21, GP22, GP26</td></tr>
-                        <tr><th scope="row">Right encoder CLK, DT, SW</th><td>GP27, GP28, GP19</td></tr>
+                        <tr><th scope="row">Left encoder CLK, DT, SW</th><td>GP21, GP22, GP19</td></tr>
+                        <tr><th scope="row">Right encoder CLK, DT, SW</th><td>GP26, GP27, GP20</td></tr>
                         <tr><th scope="row">Encoders +, GND</th><td>3V3(OUT), GND</td></tr>
                     </tbody></table>
                 </div>
@@ -395,8 +395,8 @@
                 <ul class="text-sm text-gray-300 space-y-1">
                     <li>• 5 V goes to the PCA9685&rsquo;s V+ terminal only. Never join V+ to VCC, and never power servos from the Pico.</li>
                     <li>• Check + and &minus; twice. Swapped wires can ruin the driver and the servos.</li>
-                    <li>• Keep your hands clear: all servos may jump at once. Test one servo before you plug in the rest.</li>
-                    <li>• Nothing stops the arms from hitting each other, so teach the keys at low speed first.</li>
+                    <li>• Keep your hands clear: all servos move to the middle each time the Pico starts. Test one servo before you plug in the rest.</li>
+                    <li>• Nothing stops the arms from hitting each other. Move one arm at a time while you teach the keys.</li>
                 </ul>
             </div>
         </div>
@@ -429,7 +429,7 @@
                 <div class="text-center">
                     <img src="./images/adapter.png" alt="Power Adapter" class="w-full rounded-lg mb-3" loading="lazy" decoding="async" width="800" height="442">
                     <p class="text-sm font-semibold text-gray-200">Power Adapter</p>
-                    <p class="text-xs text-gray-400">5 V, 5 A</p>
+                    <p class="text-xs text-gray-400">5 V, 3 A</p>
                 </div>
             </div>
         </div>
@@ -437,37 +437,53 @@
         <!-- Documentation Section -->
         <div class="rounded-xl border border-neutral-800 bg-gray-900 p-8">
             <h2 class="text-2xl font-bold text-white mb-4">Documentation</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <a href="data/README.md"
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <a href="roboarm-docs.html?page=start"
                     class="flex items-center gap-3 p-4 rounded-lg border border-neutral-800 bg-gray-800/30 hover:border-neutral-700 transition-colors">
-                    <i data-lucide="file-text" class="w-5 h-5 text-blue-400"></i>
+                    <i data-lucide="rocket" class="w-5 h-5 text-blue-400"></i>
                     <div>
                         <p class="text-sm font-semibold text-gray-200">Getting Started</p>
-                        <p class="text-xs text-gray-400">What you need</p>
+                        <p class="text-xs text-gray-400">From download to your first word</p>
                     </div>
                 </a>
-                <a href="data/README.md"
+                <a href="roboarm-docs.html?page=pico"
                     class="flex items-center gap-3 p-4 rounded-lg border border-neutral-800 bg-gray-800/30 hover:border-neutral-700 transition-colors">
-                    <i data-lucide="file-text" class="w-5 h-5 text-blue-400"></i>
+                    <i data-lucide="cpu" class="w-5 h-5 text-blue-400"></i>
                     <div>
-                        <p class="text-sm font-semibold text-gray-200">Raspberry Pi Pico Setup</p>
-                        <p class="text-xs text-gray-400">Upload guide</p>
+                        <p class="text-sm font-semibold text-gray-200">Pico Setup</p>
+                        <p class="text-xs text-gray-400">Install CircuitPython and the firmware</p>
                     </div>
                 </a>
-                <a href="https://www.youtube.com/watch?v=qxFJr5wAKV4" target="_blank"
+                <a href="roboarm-docs.html?page=wiring"
+                    class="flex items-center gap-3 p-4 rounded-lg border border-neutral-800 bg-gray-800/30 hover:border-neutral-700 transition-colors">
+                    <i data-lucide="cable" class="w-5 h-5 text-blue-400"></i>
+                    <div>
+                        <p class="text-sm font-semibold text-gray-200">Wiring and Hardware</p>
+                        <p class="text-xs text-gray-400">Pins, channels and power</p>
+                    </div>
+                </a>
+                <a href="roboarm-docs.html?page=app"
+                    class="flex items-center gap-3 p-4 rounded-lg border border-neutral-800 bg-gray-800/30 hover:border-neutral-700 transition-colors">
+                    <i data-lucide="monitor" class="w-5 h-5 text-blue-400"></i>
+                    <div>
+                        <p class="text-sm font-semibold text-gray-200">Using the App</p>
+                        <p class="text-xs text-gray-400">Keys, scripts, voice and modes</p>
+                    </div>
+                </a>
+                <a href="roboarm-docs.html?page=help"
+                    class="flex items-center gap-3 p-4 rounded-lg border border-neutral-800 bg-gray-800/30 hover:border-neutral-700 transition-colors">
+                    <i data-lucide="life-buoy" class="w-5 h-5 text-blue-400"></i>
+                    <div>
+                        <p class="text-sm font-semibold text-gray-200">Troubleshooting</p>
+                        <p class="text-xs text-gray-400">Find a problem and fix it</p>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=qxFJr5wAKV4" target="_blank" rel="noopener"
                     class="flex items-center gap-3 p-4 rounded-lg border border-neutral-800 bg-gray-800/30 hover:border-neutral-700 transition-colors">
                     <i data-lucide="youtube" class="w-5 h-5 text-red-500"></i>
                     <div>
-                        <p class="text-sm font-semibold text-gray-200">Assembly Guide</p>
-                        <p class="text-xs text-gray-400">Watch on YouTube</p>
-                    </div>
-                </a>
-                <a href="data/HARDWARE_EXPLANATION.md"
-                    class="flex items-center gap-3 p-4 rounded-lg border border-neutral-800 bg-gray-800/30 hover:border-neutral-700 transition-colors">
-                    <i data-lucide="file-text" class="w-5 h-5 text-blue-400"></i>
-                    <div>
-                        <p class="text-sm font-semibold text-gray-200">HARDWARE EXPLANATION</p>
-                        <p class="text-xs text-gray-400">HARDWARE EXPLANATION</p>
+                        <p class="text-sm font-semibold text-gray-200">Assembly Video</p>
+                        <p class="text-xs text-gray-400">Earlier design, on YouTube</p>
                     </div>
                 </a>
             </div>

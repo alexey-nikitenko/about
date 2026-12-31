@@ -1,132 +1,114 @@
-# Hardware Architecture Explanation
+# Wiring and Hardware
 
-## System Overview
+How to connect RoboArm, and what each part does. The pin numbers here match the firmware in your kit.
 
-The RoboArm system uses a **Raspberry Pi Pico** microcontroller working together with a **PCA9685 servo driver board** to control 6 servo motors (3 per arm).
+![Wiring diagram: the Pico connects to the PCA9685 with four wires, the servos plug into channels 0 to 5, and the 5 V supply connects to V+](../images/roboarm_wiring.svg)
 
----
+> **Unplug the USB cable and the 5 V supply before you connect or move any wire.**
 
-## Why We Need the PCA9685
+## Pico to PCA9685
 
-### Problem: Raspberry Pi Pico Limitations
-- The Pico has limited PWM outputs
-- Servos require precise, stable PWM signals
-- 6 servos would consume most of the Pico's resources
-- Servos draw high current that could damage the Pico
+| PCA9685 | Raspberry Pi Pico | Pin on the board |
+| --- | --- | --- |
+| SDA | GP0 | 1 |
+| SCL | GP1 | 2 |
+| VCC | 3V3(OUT) | 36 |
+| GND | GND | 38 |
 
-### Solution: PCA9685 Servo Driver
-The PCA9685 is a dedicated servo controller that solves all these problems.
+`OE` stays empty. `VCC` only runs the chip. The motors get their power from `V+`.
 
----
+## Servos
 
-## What is the PCA9685?
+| Joint | Left arm | Right arm |
+| --- | --- | --- |
+| Shoulder | Channel 3 | Channel 0 |
+| Elbow | Channel 4 | Channel 1 |
+| Finger | Channel 5 | Channel 2 |
 
-### Technical Specifications:
-- **Chip:** NXP PCA9685 PWM controller
-- **Channels:** 16 independent PWM outputs
-- **Resolution:** 12-bit (4096 steps)
-- **Frequency:** 40-1000 Hz (typically 50Hz for servos)
-- **Interface:** I2C (only 2 wires needed!)
-- **Address:** Configurable (0x40-0x7F) - can chain up to 62 boards
-- **Power:** Separate power input for servos (5-6V)
+Left and right are as you sit at the keyboard. The left arm types Q, W, E and R. Channels 6 to 15 are free.
 
-### Key Features:
-1. **I2C Control** - Only uses 2 pins on the Pico (SDA + SCL)
-2. **Independent Power** - Servos powered separately from logic
-3. **Precise PWM** - Dedicated hardware for stable servo control
-4. **Expandable** - 16 channels (we use 6, have 10 free)
-5. **Low CPU Load** - Pico just sends commands, PCA9685 does the work
+| Servo wire | PCA9685 row |
+| --- | --- |
+| Brown | GND |
+| Red | V+ |
+| Orange | PWM |
 
----
+## Rotary encoders
 
-## How It Works in Our Project
+Each encoder moves one arm. Turn it to move the joint. Press it to switch between shoulder and elbow. The finger has no encoder, so move it with its slider in the app.
 
-### Connection Architecture:
+| Encoder pin | Left arm | Right arm |
+| --- | --- | --- |
+| CLK | GP21 | GP26 |
+| DT | GP22 | GP27 |
+| SW | GP19 | GP20 |
+| + | 3V3(OUT) | 3V3(OUT) |
+| GND | GND | GND |
+
+Use 3.3 V, never 5 V: the Pico's pins can't take 5 V. If an arm turns the wrong way, swap CLK and DT.
+
+## 5 V power supply
+
+Connect this last.
+
+1. **+** goes to **V+** on the green screw terminal, and **−** goes to **GND**.
+2. Put the 1000 µF capacitor across the same two screws, with its striped leg on GND.
+3. Check + and − once more. Swapped wires can ruin the driver and the servos.
+
+- Use 5 V and 3 A. 2 A is the minimum.
+- Never join V+ to VCC, and never power the servos from the Pico.
+- The Pico gets its power from the USB cable.
+
+## Optional: switch, lights and stop button
+
+RoboArm works without these. Add them if you want them.
+
+| Part | Pico pin | What it does |
+| --- | --- | --- |
+| Mode switch | GP15 to GND | Open: Mechanical mode. Closed: Digital mode. It is read when the Pico starts. |
+| Green LED, with a 330 Ω resistor | GP16 to GND | On in Mechanical mode |
+| Blue LED, with a 330 Ω resistor | GP17 to GND | On in Digital mode |
+| Stop button | GP14 to GND | Stops the current movement |
+
+Two things to know:
+
+- **The mode switch works only until you choose a mode in the app.** The Pico remembers the app's choice and ignores the switch from then on.
+- **The stop button doesn't cut the power.** The motors keep holding their position, and the Pico then restarts in Digital mode. Choose **Mechanical (RoboArm)** in the app to use the arms again. To be sure that the arms stop, switch off the 5 V supply.
+
+## How it works
 
 ```
-Computer (GUI)
-    ↓ USB Serial
+App on your computer
+   │  USB
 Raspberry Pi Pico
-    ↓ I2C (2 wires: SDA + SCL)
-PCA9685 Board
-    ↓ PWM Signals (6 channels)
-6 Servo Motors
-    ↓ Mechanical Movement
-Robot Arms → Keyboard
+   │  2 wires (SDA and SCL)
+PCA9685 servo driver
+   │  6 channels
+6 servos: 3 in each arm
 ```
 
-### Detailed Connections:
+1. The app tells the Pico where each joint should go. `M 0 90 500`, for example, means "move servo 0 to 90 in 500 milliseconds".
+2. The Pico moves the shoulder and elbow in small steps, so they glide. Longer moves can take more time than you asked for. The finger moves at once, so it can press a key.
+3. The PCA9685 sends each servo a steady signal, and gives the motors their own power.
 
-#### Raspberry Pi Pico → PCA9685:
-- **GP4 (SDA)** → PCA9685 SDA pin
-- **GP5 (SCL)** → PCA9685 SCL pin
-- **GND** → PCA9685 GND
-- **3.3V** → PCA9685 VCC (logic power)
+The servo driver is there because the servos need more current than the Pico can supply. It also needs only two signal wires for all six servos.
 
-#### PCA9685 → Servos:
-- **Channel 0** → Left Arm Servo 1 (X/Y-axis)
-- **Channel 1** → Left Arm Servo 2 (X/Y-axis)
-- **Channel 2** → Left Arm Servo 3 (Z-axis)
-- **Channel 3** → Right Arm Servo 4 (X/Y-axis)
-- **Channel 4** → Right Arm Servo 5 (X/Y-axis)
-- **Channel 5** → Right Arm Servo 6 (Z-axis)
-- **Channels 6-15** → Available for expansion
+## Servo positions
 
-#### Power Supply:
-- **5V Power Supply** → PCA9685 V+ terminal
-- **GND** → PCA9685 GND terminal
-- Servos get power from PCA9685 board
-- Pico gets power from USB
+The app counts from 0 to 200, with **100 in the middle**. These are not exact degrees.
 
----
+| Joint | Lowest | Middle | Highest |
+| --- | --- | --- | --- |
+| Shoulder | 10 | 100 | 190 |
+| Elbow | 20 | 100 | 180 |
+| Finger | 10 | 100 | 200 |
 
-## Communication Flow
+The firmware doesn't go past these limits, even if a slider does. If a servo buzzes at the end of its travel, move it back a little: it is pushing against its stop.
 
-### 1. User Action (GUI)
-User clicks "Press Key A" in the GUI
+| Position | Signal |
+| --- | --- |
+| 0 | 500 µs |
+| 100 | 1500 µs |
+| 200 | 2500 µs |
 
-### 2. Computer → Pico (USB Serial)
-```
-Command: "MOVE 0 90 1 45 2 120"
-(Move servo 0 to 90°, servo 1 to 45°, servo 2 to 120°)
-```
-
-### 3. Pico → PCA9685 (I2C)
-```python
-# Pico sends I2C commands to PCA9685
-pca.servo(0).angle(90)   # Channel 0 to 90°
-pca.servo(1).angle(45)   # Channel 1 to 45°
-pca.servo(2).angle(120)  # Channel 2 to 120°
-```
-
-### 4. PCA9685 → Servos (PWM)
-PCA9685 generates precise PWM signals:
-- **90°** = 1500μs pulse width
-- **45°** = 1000μs pulse width
-- **120°** = 1750μs pulse width
-
-### 5. Servos → Physical Movement
-Servos move to commanded positions, arm presses key
-
----
-
-## Advantages of This Architecture
-
-### 1. Simplified Wiring
-- **Without PCA9685:** 6 PWM wires + 6 power wires = 12 connections
-- **With PCA9685:** 2 I2C wires + power = Much cleaner!
-
-### 2. Better Performance
-- **Dedicated PWM chip** - No jitter or timing issues
-- **Pico stays free** - Can handle serial communication smoothly
-- **Simultaneous control** - All 6 servos update at once
-
-### 3. Power Isolation
-- **Servos isolated** - High current draw doesn't affect Pico
-- **Safer** - Servo power issues won't damage microcontroller
-- **Flexible** - Can use different voltage for servos if needed
-
-### 4. Expandability
-- **10 free channels** - Add more servos easily
-- **Chainable** - Connect more PCA9685 boards for more servos
-- **Future-proof** - Room for grippers, sensors, etc.
+Next: [Getting Started](README.md) or [Using the App](APP_GUIDE.md).
