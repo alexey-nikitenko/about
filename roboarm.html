@@ -25,9 +25,9 @@
 
     <title>RoboArm - 3D Printed Robotic Arm DIY Kit | AspeedSoftware</title>
     <meta name="description"
-        content="v2 dual-arm 3D printed robotic arm for a 75% mechanical keyboard, with vertical rack-and-pinion key pressers. Complete DIY kit includes Python app, Raspberry Pi Pico firmware, STL files, and documentation. Only 29 EUR.">
+        content="Dual-arm 3D printed robotic arm for a 75% mechanical keyboard, with vertical rack-and-pinion key pressers. Complete DIY kit includes Python app, Raspberry Pi Pico firmware, STL files, and documentation. Only 29 EUR.">
     <meta name="keywords"
-        content="robotic arm, dual arm, 75% keyboard, rack and pinion, DIY robotics, Raspberry Pi Pico, 3D printing, Python, MG90S servo, keyboard control, robotics kit">
+        content="robotic arm, dual arm, 75% keyboard, rack and pinion, DIY robotics, Raspberry Pi Pico, 3D printing, Python, MG90D servo, keyboard control, robotics kit">
     <meta name="author" content="Aleksey Nikitenko">
 
     <!-- Open Graph / Facebook -->
@@ -35,16 +35,16 @@
     <meta property="og:url" content="https://aspeedsoftware.top/roboarm.html">
     <meta property="og:title" content="RoboArm - 3D Printed Robotic Arm DIY Kit">
     <meta property="og:description"
-        content="v2 dual-arm 3D printed robotic arm for a 75% mechanical keyboard, with vertical rack-and-pinion key pressers. Complete DIY kit for only 29 EUR.">
-    <meta property="og:image" content="https://aspeedsoftware.top/videos/roboarm_dual_75kb_showcase.poster.jpg">
+        content="Dual-arm 3D printed robotic arm for a 75% mechanical keyboard, with vertical rack-and-pinion key pressers. Complete DIY kit for only 29 EUR.">
+    <meta property="og:image" content="https://aspeedsoftware.top/videos/roboarm_hello_world.poster.jpg">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://aspeedsoftware.top/roboarm.html">
     <meta property="twitter:title" content="RoboArm - 3D Printed Robotic Arm DIY Kit">
     <meta property="twitter:description"
-        content="v2 dual-arm 3D printed robotic arm for a 75% mechanical keyboard, with vertical rack-and-pinion key pressers. Complete DIY kit for only 29 EUR.">
-    <meta property="twitter:image" content="https://aspeedsoftware.top/videos/roboarm_dual_75kb_showcase.poster.jpg">
+        content="Dual-arm 3D printed robotic arm for a 75% mechanical keyboard, with vertical rack-and-pinion key pressers. Complete DIY kit for only 29 EUR.">
+    <meta property="twitter:image" content="https://aspeedsoftware.top/videos/roboarm_hello_world.poster.jpg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -85,6 +85,19 @@
                 -webkit-tap-highlight-color: rgba(37, 99, 235, 0.2);
             }
         }
+
+        /* Build guide */
+        #build, #parts, #wiring { scroll-margin-top: 5rem; }
+        .step { display: flex; gap: .875rem; width: 100%; text-align: left; padding: .875rem 1rem;
+            border: 1px solid #262626; border-radius: .5rem; background: rgba(31, 41, 55, .3); transition: border-color .15s, background-color .15s; }
+        .step:hover { border-color: #525252; }
+        .step:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+        .step[aria-current="step"] { border-color: #3b82f6; background: rgba(37, 99, 235, .15); }
+        .step-n { flex: none; width: 1.75rem; font-weight: 700; font-size: 1.125rem; color: #60a5fa; }
+        .spec { width: 100%; border-collapse: collapse; font-size: .875rem; }
+        .spec th { text-align: left; font-weight: 600; color: #e5e7eb; }
+        .spec td { color: #9ca3af; }
+        .spec th, .spec td { padding: .5rem .75rem .5rem 0; border-bottom: 1px solid #262626; vertical-align: top; }
     </style>
     <script src="js/vendor/lucide.min.js"></script>
     <script src="js/load-components.js" defer></script>
@@ -101,36 +114,43 @@
             <div class="max-w-3xl">
                 <span
                     class="inline-flex items-center rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold text-white mb-4">New
-                    v2 Design &bull; 75% Keyboard</span>
+                    Design &bull; 75% Keyboard</span>
                 <h2 class="text-3xl font-bold text-white mb-4">RoboArm - Remote Control for Keyboard</h2>
                 <p class="text-gray-300 text-lg mb-6">Two symmetrical 3D-printed arms span a 75% mechanical
                     keyboard, pressing keys with vertical rack-and-pinion actuators. Build your own DIY robotics
                     project with our comprehensive kit.</p>
-                <a href="#purchase"
-                    class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-white font-semibold hover:bg-blue-700 transition-colors">
-                    <i data-lucide="shopping-cart" class="w-5 h-5"></i>
-                    Get Digital Kit &mdash; 29 EUR
-                </a>
+                <div class="flex flex-wrap gap-3">
+                    <a href="#purchase"
+                        class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-white font-semibold hover:bg-blue-700 transition-colors">
+                        <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        Get Digital Kit &mdash; 29 EUR
+                    </a>
+                    <a href="#build"
+                        class="inline-flex items-center gap-2 rounded-lg bg-gray-700 px-6 py-3 text-white font-semibold hover:bg-gray-600 transition-colors">
+                        <i data-lucide="wrench" class="w-5 h-5"></i>
+                        See how it is built
+                    </a>
+                </div>
             </div>
 
             <!-- CAD design + real hardware, side by side -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
                 <div>
                     <div class="aspect-video rounded-lg border border-neutral-700 shadow-lg overflow-hidden bg-gray-800">
-                        <video id="hero-showcase" src="videos/roboarm_dual_75kb_showcase.mp4"
-                            poster="videos/roboarm_dual_75kb_showcase.poster.jpg" autoplay loop muted playsinline
+                        <video id="hero-showcase" src="videos/roboarm_hello_world.mp4"
+                            poster="videos/roboarm_hello_world.poster.jpg" autoplay loop muted playsinline
                             preload="metadata"
-                            aria-label="CAD animation of two symmetrical 3D-printed RoboArms pressing keys on a 75% mechanical keyboard"
+                            aria-label="CAD animation of two 3D-printed RoboArms typing hello world on a 75% keyboard"
                             class="h-full w-full object-cover"></video>
                     </div>
-                    <p class="text-sm text-gray-400 mt-4">CAD &mdash; v2 dual-arm design</p>
+                    <p class="text-sm text-gray-400 mt-4">CAD animation &mdash; the new design types &ldquo;hello world&rdquo;</p>
                     <div class="flex flex-wrap gap-2 mt-4" role="group" aria-label="Showcase views">
-                        <button type="button" data-seek="0.5"
+                        <button type="button" data-seek="0.6"
                             class="inline-flex items-center rounded-lg border border-neutral-700 bg-gray-800 px-3 py-2 text-sm text-gray-200 hover:text-white hover:border-neutral-700 transition-colors">Overview</button>
-                        <button type="button" data-seek="2.0"
-                            class="inline-flex items-center rounded-lg border border-neutral-700 bg-gray-800 px-3 py-2 text-sm text-gray-200 hover:text-white hover:border-neutral-700 transition-colors">75% Key Reach</button>
-                        <button type="button" data-seek="4.2"
+                        <button type="button" data-seek="4"
                             class="inline-flex items-center rounded-lg border border-neutral-700 bg-gray-800 px-3 py-2 text-sm text-gray-200 hover:text-white hover:border-neutral-700 transition-colors">Rack &amp; Pinion</button>
+                        <button type="button" data-seek="8.3"
+                            class="inline-flex items-center rounded-lg border border-neutral-700 bg-gray-800 px-3 py-2 text-sm text-gray-200 hover:text-white hover:border-neutral-700 transition-colors">View from Above</button>
                     </div>
                 </div>
                 <div>
@@ -140,7 +160,7 @@
                             aria-label="Real 3D-printed dual RoboArms typing on a mechanical keyboard"
                             class="h-full w-full object-cover"></video>
                     </div>
-                    <p class="text-sm text-gray-400 mt-4">Real hardware &mdash; dual arms typing</p>
+                    <p class="text-sm text-gray-400 mt-4">Real hardware &mdash; earlier version, dual arms typing</p>
                 </div>
             </div>
         </div>
@@ -190,10 +210,11 @@
                                     <li>• 3D printer (FDM)</li>
                                     <li>• Raspberry Pi Pico</li>
                                     <li>• PCA9685 Board</li>
-                                    <li>• 6x MG90S servo motors (180°)</li>
-                                    <li>• 4x 4x13x5 mm (695z)mm bearing</li>
-                                    <li>• 25x M3 screws & nuts</li>
+                                    <li>• 6x MG90D micro servos</li>
+                                    <li>• 4x 695ZZ bearings (5x13x4 mm)</li>
+                                    <li>• Screws (see the <a href="#parts" class="text-blue-400 hover:text-blue-300">parts list</a>)</li>
                                     <li>• 2x Rotary Encoder</li>
+                                    <li>• 5 V, 5 A power supply</li>
                                 </ul>
                             </div>
 
@@ -237,11 +258,11 @@
                 </div>
 
                 <div class="rounded-xl border border-neutral-800 bg-gray-900 p-6">
-                    <video poster="videos/roboarm_dual_75kb_closeup.poster.jpg" src="videos/roboarm_dual_75kb_closeup.mp4" autoplay loop muted playsinline class="w-full rounded-lg mb-4"></video>
+                    <video poster="videos/roboarm_gear.poster.jpg" src="videos/roboarm_gear.mp4" autoplay loop muted playsinline class="w-full rounded-lg mb-4"></video>
                     <h3 class="text-lg font-semibold text-white mb-2">3D Printable Design</h3>
-                    <p class="text-sm text-gray-400">v2 dual-arm design reaches across a 75% keyboard with vertical
-                        rack-and-pinion key actuators and honeycomb-lightened side mounts. Complete STL files optimized
-                        for FDM 3D printing with minimal supports.</p>
+                    <p class="text-sm text-gray-400">Open truss arms reach across a 75% keyboard, with
+                        vertical rack-and-pinion fingers and covered cable channels. STL files are made for FDM
+                        printing and come with the kit.</p>
                 </div>
             </div>
         </div>
@@ -272,6 +293,114 @@
             </div>
         </div>
 
+        <!-- Build Instructions Section -->
+        <div id="build" class="rounded-xl border border-neutral-800 bg-gray-900 p-8 mb-8">
+            <h2 class="text-2xl font-bold text-white mb-4">How to Build It</h2>
+            <p class="text-gray-300 mb-6">Fifteen steps from printed parts to typing. Choose a step to jump to it in the
+                animation. The printable files come with the Digital Kit.</p>
+
+            <!-- After uploading to YouTube, add a link to the full-quality video here. -->
+            <div class="aspect-video rounded-lg border border-neutral-700 shadow-lg overflow-hidden bg-gray-800 mb-6">
+                <video id="build-video" src="videos/roboarm_assembly.mp4" poster="videos/roboarm_assembly.poster.jpg"
+                    controls muted playsinline preload="none"
+                    aria-label="Animated assembly guide for the RoboArm in 15 steps" class="h-full w-full object-cover"></video>
+            </div>
+            <ol class="grid grid-cols-1 md:grid-cols-2 gap-3" aria-label="Assembly steps">
+                <li><button type="button" class="step" data-step="3"><span class="step-n">1</span><span><span class="block text-sm font-semibold text-white">Set in the bearings</span><span class="block text-sm text-gray-400">Four 695ZZ bearings slide in from below: one in each shoulder mount, one in each elbow.</span></span></button></li>
+                <li><button type="button" class="step" data-step="6.8"><span class="step-n">2</span><span><span class="block text-sm font-semibold text-white">Fit the shoulder and elbow servos</span><span class="block text-sm text-gray-400">Center each servo at 90° first. Feed the plug through the window, then slide the motor in and add its two screws.</span></span></button></li>
+                <li><button type="button" class="step" data-step="11.2"><span class="step-n">3</span><span><span class="block text-sm font-semibold text-white">Slide the forearms onto the elbows</span><span class="block text-sm text-gray-400">The shaft goes in through the slot in the upper fork.</span></span></button></li>
+                <li><button type="button" class="step" data-step="14.6"><span class="step-n">4</span><span><span class="block text-sm font-semibold text-white">Join the upper arms to the shoulders</span><span class="block text-sm text-gray-400">The same move, at the shoulder mount.</span></span></button></li>
+                <li><button type="button" class="step" data-step="17.8"><span class="step-n">5</span><span><span class="block text-sm font-semibold text-white">Drive in the axle screws</span><span class="block text-sm text-gray-400">Four M5x8 countersunk screws, from below. Stop when the head is flush and the arm still swings freely.</span></span></button></li>
+                <li><button type="button" class="step" data-step="21.4"><span class="step-n">6</span><span><span class="block text-sm font-semibold text-white">Drop in the horns and caps</span><span class="block text-sm text-gray-400">Use the horns that came with your servos. The small horn screw holds the horn and the cap.</span></span></button></li>
+                <li><button type="button" class="step" data-step="25.4"><span class="step-n">7</span><span><span class="block text-sm font-semibold text-white">Fit the finger servos</span><span class="block text-sm text-gray-400">Bring the nose in behind the round plate, then push it through. Two screws each.</span></span></button></li>
+                <li><button type="button" class="step" data-step="29"><span class="step-n">8</span><span><span class="block text-sm font-semibold text-white">Add the rack, gear and cap</span><span class="block text-sm text-gray-400">The rack drops in from above, wide end up. Press the gear on with its teeth in the rack.</span></span></button></li>
+                <li><button type="button" class="step" data-step="33.6"><span class="step-n">9</span><span><span class="block text-sm font-semibold text-white">Screw the boards to the tray</span><span class="block text-sm text-gray-400">Start the two M3x12 lock screws first. Then the PCA9685 goes on top and the Pico below.</span></span></button></li>
+                <li><button type="button" class="step" data-step="38.2"><span class="step-n">10</span><span><span class="block text-sm font-semibold text-white">Slide the tray between the posts</span><span class="block text-sm text-gray-400">Its tongues run in the inner slots. Tighten the two lock screws.</span></span></button></li>
+                <li><button type="button" class="step" data-step="41.8"><span class="step-n">11</span><span><span class="block text-sm font-semibold text-white">Slide both arms onto the posts</span><span class="block text-sm text-gray-400">From the top, into the outer slots. Lock them with M3 screws and nuts.</span></span></button></li>
+                <li><button type="button" class="step" data-step="45.4"><span class="step-n">12</span><span><span class="block text-sm font-semibold text-white">Connect the six servos</span><span class="block text-sm text-gray-400">Follow the channel table below. Zip-tie the leads at the lugs and leave about 90 mm loose over each elbow and 74 mm over each shoulder.</span></span></button></li>
+                <li><button type="button" class="step" data-step="51.8"><span class="step-n">13</span><span><span class="block text-sm font-semibold text-white">Close the cable covers</span><span class="block text-sm text-gray-400">First swing every joint by hand with the power off: no lead may pull tight. Then two M3x8 screws per cover.</span></span></button></li>
+                <li><button type="button" class="step" data-step="55.6"><span class="step-n">14</span><span><span class="block text-sm font-semibold text-white">Connect the Pico, then the 5 V supply</span><span class="block text-sm text-gray-400">Wire the Pico to the PCA9685. Connect the 5 V supply last, with everything unplugged while you do it.</span></span></button></li>
+                <li><button type="button" class="step" data-step="60.6"><span class="step-n">15</span><span><span class="block text-sm font-semibold text-white">Set the keyboard under the arms</span><span class="block text-sm text-gray-400">A raised finger should clear the keys. Then upload the firmware and teach the keys in the app.</span></span></button></li>
+            </ol>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+                <div id="parts">
+                    <h3 class="text-lg font-semibold text-white mb-3">Parts to buy</h3>
+                    <table class="spec"><tbody>
+                        <tr><th scope="row">6</th><td>MG90D micro servos, with their horns and screws</td></tr>
+                        <tr><th scope="row">4</th><td>695ZZ bearings, 5x13x4 mm</td></tr>
+                        <tr><th scope="row">1</th><td>Raspberry Pi Pico with pin headers</td></tr>
+                        <tr><th scope="row">1</th><td>PCA9685 16-channel servo driver</td></tr>
+                        <tr><th scope="row">2</th><td>Rotary encoders with push button</td></tr>
+                        <tr><th scope="row">1</th><td>5 V, 5 A supply, plus a 1000 µF capacitor (10 V or more)</td></tr>
+                        <tr><th scope="row">4</th><td>M5x8 countersunk screws (joint axles)</td></tr>
+                        <tr><th scope="row">8</th><td>M3x8 button-head screws (cable covers)</td></tr>
+                        <tr><th scope="row">2</th><td>M3x12 screws (tray)</td></tr>
+                        <tr><th scope="row">4</th><td>M3 screws and nuts (arms to posts)</td></tr>
+                        <tr><th scope="row">8</th><td>M2x6 self-tapping screws (boards)</td></tr>
+                        <tr><th scope="row">4</th><td>Servo extension leads: two 300 mm (fingers), two 150 mm (elbows)</td></tr>
+                        <tr><th scope="row">20</th><td>Small zip ties, 2.5 mm</td></tr>
+                    </tbody></table>
+                    <p class="text-sm text-gray-400 mt-4">A servo of the same size should also work if it turns at least 90°.
+                        In our CAD model, letters, numbers and the space bar need about 70° at each joint. Keys at the
+                        edges need more.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-3">Print settings</h3>
+                    <table class="spec">
+                        <thead><tr><th scope="col">Part</th><th scope="col">Walls</th><th scope="col">Infill</th><th scope="col">Supports</th></tr></thead>
+                        <tbody>
+                        <tr><th scope="row">Shoulder mounts</th><td>4</td><td>25%</td><td>Yes</td></tr>
+                        <tr><th scope="row">Upper arms</th><td>5</td><td>40%</td><td>A few</td></tr>
+                        <tr><th scope="row">Forearms</th><td>3</td><td>20%</td><td>No</td></tr>
+                        <tr><th scope="row">Cable covers</th><td>3</td><td>15%</td><td>No</td></tr>
+                        <tr><th scope="row">Joint and gear caps</th><td>4</td><td>40%</td><td>No</td></tr>
+                        <tr><th scope="row">Board tray</th><td>3</td><td>25%</td><td>No</td></tr>
+                        <tr><th scope="row">Gears and racks</th><td>4</td><td>100%</td><td>No</td></tr>
+                    </tbody></table>
+                    <p class="text-sm text-gray-400 mt-4">PETG, about 180 g before supports. Print one shoulder mount
+                        first and test the servo and bearing in it before you print the rest.</p>
+                </div>
+            </div>
+
+            <div id="wiring" class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-3">Servos to PCA9685</h3>
+                    <table class="spec">
+                        <thead><tr><th scope="col">Servo</th><th scope="col">Left arm</th><th scope="col">Right arm</th></tr></thead>
+                        <tbody>
+                        <tr><th scope="row">Shoulder</th><td>Channel 0</td><td>Channel 3</td></tr>
+                        <tr><th scope="row">Elbow</th><td>Channel 1</td><td>Channel 4</td></tr>
+                        <tr><th scope="row">Finger</th><td>Channel 2</td><td>Channel 5</td></tr>
+                    </tbody></table>
+                    <p class="text-sm text-gray-400 mt-4">Left and right as you sit at the keyboard: the left arm types
+                        Q, W, E, R. Brown goes to GND, red to V+, orange to PWM.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-3">Raspberry Pi Pico</h3>
+                    <table class="spec">
+                        <thead><tr><th scope="col">Connect</th><th scope="col">Pico pin</th></tr></thead>
+                        <tbody>
+                        <tr><th scope="row">PCA9685 SDA, SCL</th><td>GP4, GP5</td></tr>
+                        <tr><th scope="row">PCA9685 VCC, GND</th><td>3V3(OUT), GND</td></tr>
+                        <tr><th scope="row">Left encoder CLK, DT, SW</th><td>GP21, GP22, GP26</td></tr>
+                        <tr><th scope="row">Right encoder CLK, DT, SW</th><td>GP27, GP28, GP19</td></tr>
+                        <tr><th scope="row">Encoders +, GND</th><td>3V3(OUT), GND</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+
+            <div class="rounded-lg border border-yellow-600/30 p-4 mt-8">
+                <p class="text-sm font-semibold text-yellow-400 mb-2">Before you switch on</p>
+                <ul class="text-sm text-gray-300 space-y-1">
+                    <li>• 5 V goes to the PCA9685&rsquo;s V+ terminal only. Never join V+ to VCC, and never power servos from the Pico.</li>
+                    <li>• Check + and &minus; twice. Swapped wires can ruin the driver and the servos.</li>
+                    <li>• Keep your hands clear: all servos may jump at once. Test one servo before you plug in the rest.</li>
+                    <li>• Nothing stops the arms from hitting each other, so teach the keys at low speed first.</li>
+                </ul>
+            </div>
+        </div>
+
         <!-- Components Needed Section -->
         <div class="rounded-xl border border-neutral-800 bg-gray-900 p-8 mb-8">
             <h2 class="text-2xl font-bold text-white mb-6">Components You'll Need</h2>
@@ -290,17 +419,17 @@
                 <div class="text-center">
                     <img src="./images/6motors.jpg" alt="Servo Motors" class="w-full rounded-lg mb-3" loading="lazy" decoding="async" width="1024" height="768">
                     <p class="text-sm font-semibold text-gray-200">Servo Motors</p>
-                    <p class="text-xs text-gray-400">6x MG90S 180°</p>
+                    <p class="text-xs text-gray-400">6x MG90D micro servo</p>
                 </div>
                 <div class="text-center">
                     <img src="./images/bearing.png" alt="Bearing" class="w-full rounded-lg mb-3" loading="lazy" decoding="async" width="658" height="393">
                     <p class="text-sm font-semibold text-gray-200">4X Bearing</p>
-                    <p class="text-xs text-gray-400">4x13x5 mm (695z)</p>
+                    <p class="text-xs text-gray-400">695ZZ, 5x13x4 mm</p>
                 </div>
                 <div class="text-center">
                     <img src="./images/adapter.png" alt="Power Adapter" class="w-full rounded-lg mb-3" loading="lazy" decoding="async" width="800" height="442">
                     <p class="text-sm font-semibold text-gray-200">Power Adapter</p>
-                    <p class="text-xs text-gray-400">USB 5V 1-2A</p>
+                    <p class="text-xs text-gray-400">5 V, 5 A</p>
                 </div>
             </div>
         </div>
@@ -361,6 +490,31 @@
                 btn.addEventListener('click', function () {
                     heroVideo.currentTime = parseFloat(btn.getAttribute('data-seek'));
                     heroVideo.play();
+                });
+            });
+        }
+
+        // Build guide: a step jumps to its moment, and the playing step is highlighted
+        var buildVideo = document.getElementById('build-video');
+        if (buildVideo) {
+            var steps = Array.prototype.slice.call(document.querySelectorAll('[data-step]'));
+            var stepTime = function (btn) { return parseFloat(btn.getAttribute('data-step')); };
+            steps.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var go = function () { buildVideo.currentTime = stepTime(btn) + 0.05; buildVideo.play(); };
+                    buildVideo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    if (buildVideo.readyState > 0) { go(); return; }
+                    buildVideo.addEventListener('loadedmetadata', go, { once: true });
+                    buildVideo.load();
+                });
+            });
+            buildVideo.addEventListener('timeupdate', function () {
+                var current = null;
+                steps.forEach(function (btn) { if (buildVideo.currentTime >= stepTime(btn)) current = btn; });
+                if (buildVideo.currentTime > 64.2) current = null;
+                steps.forEach(function (btn) {
+                    if (btn === current) btn.setAttribute('aria-current', 'step');
+                    else btn.removeAttribute('aria-current');
                 });
             });
         }
