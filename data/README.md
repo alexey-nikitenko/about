@@ -64,7 +64,7 @@ The servos turn to their middle position. The app shows this position as **100**
 
 ## Step 3: Build the arms
 
-Follow the [15-step animation](https://aspeedsoftware.top/roboarm.html#build). Fit the horns while the servos are still centered.
+Follow the [15-step animation](https://aspeedsoftware.top/roboarm.html#build), or [watch it on YouTube](https://www.youtube.com/watch?v=UsFXgdTPbRY). Fit the horns while the servos are still centered.
 
 ## Step 4: Connect the app
 
