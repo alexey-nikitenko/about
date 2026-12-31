@@ -78,6 +78,7 @@ PAGES = [
     ("index.html", "1.0", "weekly"),
     ("roborover.html", "0.9", "monthly"),
     ("roboarm.html", "0.9", "monthly"),
+    ("roboarm-docs.html", "0.7", "monthly"),
     ("roboarm-single.html", "0.9", "monthly"),
     ("ttml_to_audio.html", "0.9", "monthly"),
     ("blog.html", "0.8", "weekly"),
